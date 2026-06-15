@@ -1,0 +1,49 @@
+﻿@model List<TaskManagementSystem.Models.EmployeeTaskDetailsViewModel>
+
+<h3 class="mb-3">Employee Task Details</h3>
+
+<table class="table table-bordered table-hover">
+    <thead class="table-primary">
+        <tr>
+            <th>Project Name</th>
+            <th>Task Name</th>
+            <th>Status</th>
+            <th>Time Spent (HH:MM)</th>
+        </tr>
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Count > 0)
+        {
+            foreach (var task in Model)
+            {
+                var totalMinutes = task.TotalMinutes;
+                var hours = totalMinutes / 60;
+                var minutes = totalMinutes % 60;
+
+                <tr>
+                    <td>@task.ProjectName</td>
+                    <td>@task.TaskName</td>
+                    <td>
+                        <span class="badge bg-info">@task.Status</span>
+                    </td>
+                    <td>
+                        @($"{hours:D2}:{minutes:D2}")
+                    </td>
+                </tr>
+            }
+        }
+        else
+        {
+            <tr>
+                <td colspan="4" class="text-center text-muted">
+                    No task data available
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a href="@Url.Action("ManagerDashboard", "Account")"
+   class="btn btn-secondary mt-3">
+    Back to Dashboard
+</a>

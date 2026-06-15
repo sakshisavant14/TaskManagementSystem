@@ -1,0 +1,258 @@
+﻿@model TaskManagementSystem.Models.ManagerDashboardViewModel
+
+@{
+    ViewBag.Title = "Manager Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .page-title {
+        font-weight: 700;
+        color: #0d6efd;
+        margin-bottom: 30px;
+    }
+
+    .card-custom {
+        border-radius: 14px;
+        padding: 22px;
+        background: #ffffff;
+        border: none;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        margin-bottom: 25px;
+    }
+
+    .table-hover tbody tr:hover {
+        background-color: #f8f9fa;
+    }
+</style>
+
+<div class="container-fluid mt-4">
+
+    <h2 class="page-title">📊 Manager Dashboard</h2>
+
+    @if (ViewBag.Success != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show">
+            <strong>✓ Success!</strong> @ViewBag.Success
+        </div>
+    }
+
+    <!-- ================= PROJECTS ================= -->
+    <div class="card-custom">
+        <div class="d-flex justify-content-between mb-3">
+            <h4>📁 Projects</h4>
+            @Html.ActionLink("➕ Create Project", "CreateProject", "Project",
+                null, new { @class = "btn btn-success" })
+        </div>
+
+        <table class="table table-bordered table-hover">
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Dates</th>
+                    <th style="width:150px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.Projects)
+                {
+                    <tr>
+                        <td>@p.ProjectID</td>
+                        <td>@p.ProjectName</td>
+                        <td>
+                            @(p.StartDate?.ToString("dd MMM yyyy") ?? "—")
+                            →
+                            @(p.EndDate?.ToString("dd MMM yyyy") ?? "—")
+                        </td>
+                        <td>
+                            @Html.ActionLink("Edit", "EditProject", "Project",
+                                new { id = p.ProjectID }, new { @class = "btn btn-primary btn-sm" })
+                            @Html.ActionLink("Delete", "DeleteProject", "Project",
+                                new { id = p.ProjectID }, new { @class = "btn btn-danger btn-sm" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <!-- PROJECT PAGINATION -->
+        <nav>
+            <ul class="pagination justify-content-end">
+                <li class="page-item @(Model.ProjectPage == 1 ? "disabled" : "")">
+                    <a class="page-link"
+                       href="@Url.Action("ManagerDashboard", new { projectPage = Model.ProjectPage - 1, taskPage = Model.TaskPage })">
+                        Previous
+                    </a>
+                </li>
+
+                @for (int i = 1; i <= Model.ProjectTotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.ProjectPage ? "active" : "")">
+                        <a class="page-link"
+                           href="@Url.Action("ManagerDashboard", new { projectPage = i, taskPage = Model.TaskPage })">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                <li class="page-item @(Model.ProjectPage == Model.ProjectTotalPages ? "disabled" : "")">
+                    <a class="page-link"
+                       href="@Url.Action("ManagerDashboard", new { projectPage = Model.ProjectPage + 1, taskPage = Model.TaskPage })">
+                        Next
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ================= TASKS ================= -->
+    <div class="card-custom">
+        <div class="d-flex justify-content-between mb-3">
+            <h4>✅ Tasks</h4>
+            @Html.ActionLink("➕ Create Task", "CreateTask", "Task",
+                null, new { @class = "btn btn-success" })
+        </div>
+
+        <table class="table table-bordered table-hover">
+            <thead class="table-primary">
+                <tr>
+                    <th>Task ID</th>
+                    <th>Project</th>
+                    <th>Title</th>
+                    <th>Planned Dates</th>
+                    <th style="width:150px;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var t in Model.Tasks)
+                {
+                    <tr>
+                        <td>@t.TaskID</td>
+                        <td>@t.ProjectName</td>
+                        <td>@t.TaskTitle</td>
+                        <td>
+                            @(t.EstimatedStartDate?.ToString("dd MMM yyyy") ?? "—")
+                            →
+                            @(t.EstimatedEndDate?.ToString("dd MMM yyyy") ?? "—")
+                        </td>
+                        <td>
+                            @Html.ActionLink("Edit", "EditTask", "Task",
+                                new { id = t.TaskID }, new { @class = "btn btn-primary btn-sm" })
+                            @Html.ActionLink("Delete", "DeleteTask", "Task",
+                                new { id = t.TaskID }, new { @class = "btn btn-danger btn-sm" })
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+
+        <!-- TASK PAGINATION -->
+        <nav>
+            <ul class="pagination justify-content-end">
+                <li class="page-item @(Model.TaskPage == 1 ? "disabled" : "")">
+                    <a class="page-link"
+                       href="@Url.Action("ManagerDashboard", new { projectPage = Model.ProjectPage, taskPage = Model.TaskPage - 1 })">
+                        Previous
+                    </a>
+                </li>
+
+                @for (int i = 1; i <= Model.TaskTotalPages; i++)
+                {
+                    <li class="page-item @(i == Model.TaskPage ? "active" : "")">
+                        <a class="page-link"
+                           href="@Url.Action("ManagerDashboard", new { projectPage = Model.ProjectPage, taskPage = i })">
+                            @i
+                        </a>
+                    </li>
+                }
+
+                <li class="page-item @(Model.TaskPage == Model.TaskTotalPages ? "disabled" : "")">
+                    <a class="page-link"
+                       href="@Url.Action("ManagerDashboard", new { projectPage = Model.ProjectPage, taskPage = Model.TaskPage + 1 })">
+                        Next
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- ================= ASSIGN TASK ================= -->
+    <div class="card-custom">
+        <h4>📌 Assign Task</h4>
+        @Html.Action("AssignTask", "TaskAssignment")
+    </div>
+
+    <!-- ================= EMPLOYEES ================= -->
+    <div class="card-custom">
+        <h4>👥 Employees</h4>
+        <table class="table table-bordered">
+            <thead class="table-primary">
+                <tr>
+                    <th>Name</th>
+                    <th>Details</th>
+                    <th>Export</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var emp in Model.EmployeeList)
+                {
+                    <tr>
+                        <td>@emp.EmployeeName</td>
+                        <td>
+                            <a class="btn btn-outline-primary btn-sm"
+                               href="@Url.Action("EmployeeDetails","Account", new { empUserId = emp.EmpUserId })">
+                                View
+                            </a>
+                        </td>
+                        <td>
+                            <a class="btn btn-outline-success btn-sm"
+                               href="@Url.Action("ExportEmployeeTasks","Account", new { empUserId = emp.EmpUserId })">
+                                Excel
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ================= REVIEW TASKS ================= -->
+    <div class="card-custom">
+        <h4>📝 Task Reviews</h4>
+
+        <table class="table table-bordered">
+            <thead class="table-primary">
+                <tr>
+                    <th>Task</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var ta in Model.TaskAssignments)
+                {
+                    <tr>
+                        <td>@ta.TaskTitle</td>
+                        <td><span class="badge bg-warning">@ta.Status</span></td>
+                        <td>
+                            @if (ta.Status == "Submitted")
+                            {
+                                <a class="btn btn-success btn-sm"
+                                   href="@Url.Action("ReviewTask","TaskAssignment",
+                                   new { id = ta.TaskAssignmentID })">
+                                    Review
+                                </a>
+                            }
+                            else
+                            {
+                                <span class="text-muted">—</span>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+</div>

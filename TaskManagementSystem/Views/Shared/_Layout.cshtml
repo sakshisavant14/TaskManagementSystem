@@ -1,0 +1,89 @@
+﻿
+
+@{
+    Layout = null;
+}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title - My ASP.NET Application</title>
+
+
+
+    @* Favicon (place a favicon.ico in project root for this to work) *@
+    <link rel="icon" type="image/x-icon" href="@Url.Content("~/favicon.ico")" />
+
+    @* Primary CSS from CDN (fast). Local fallback below. *@
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+    @* Your site CSS (local) *@
+    <link href="@Url.Content("~/Content/Site.css")" rel="stylesheet" type="text/css" />
+
+    @* Optional local Bootstrap fallback (will be used if you prefer local delivery) *@
+    <link href="@Url.Content("~/Content/bootstrap.min.css")" rel="stylesheet" type="text/css" />
+
+    @* Modernizr: try CDN first, fallback to local if missing *@
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/modernizr/2.8.3/modernizr.min.js"></script>
+    <script>
+        if (typeof Modernizr === 'undefined') {
+            var s = document.createElement('script');
+            s.src = '@Url.Content("~/Scripts/modernizr-2.6.2.js")';
+            document.head.appendChild(s);
+        }
+    </script>
+
+    @RenderSection("styles", required: false)
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            @Html.ActionLink("Task Management System", "Index", "Home", null, new { @class = "navbar-brand" })
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link text-danger" href="@Url.Action("Logout", "Account")">
+                            🚪 Logout
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+
+    <div class="container body-content" style="padding-top:70px;">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - My ASP.NET Application</p>
+        </footer>
+    </div>
+
+    @* jQuery CDN + local fallback *@
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script>
+        if (typeof jQuery === 'undefined') {
+            document.write('<script src="@Url.Content("~/Scripts/jquery-1.10.2.min.js")"><\/script>');
+        }
+    </script>
+
+    @* Bootstrap JS bundle (includes Popper) from CDN with fallback to local *@
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // If Bootstrap's JS didn't load (bundle exposes bootstrap variable), try local
+        if (typeof bootstrap === 'undefined') {
+            var s = document.createElement('script');
+            s.src = '@Url.Content("~/Scripts/bootstrap.min.js")';
+            document.body.appendChild(s);
+        }
+    </script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

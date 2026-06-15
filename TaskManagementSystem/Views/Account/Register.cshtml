@@ -1,0 +1,178 @@
+﻿@model TaskManagementSystem.Models.RegisterModel
+
+@{
+    ViewBag.Title = "Register";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+
+<style>
+    .register-wrapper {
+        min-height: 100vh;
+    }
+
+    .card {
+        width: 420px;
+        border-radius: 15px;
+        border: none;
+        transition: 0.3s ease;
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+        }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 12px;
+    }
+
+        .form-control:focus {
+            box-shadow: 0 0 6px rgba(13,110,253,0.4);
+            border-color: #0d6efd;
+        }
+
+    .btn-primary {
+        padding: 12px;
+        font-weight: 600;
+        border-radius: 10px;
+    }
+
+    .form-label {
+        font-weight: 600;
+    }
+</style>
+
+<div class="d-flex justify-content-center align-items-center register-wrapper bg-light">
+    <div class="card shadow-lg p-4">
+        <h3 class="text-center mb-4 fw-bold text-primary">
+            Employee Registration
+        </h3>
+
+        @using (Html.BeginForm("Register", "Account", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.ValidationSummary(true, "", new { @class = "text-danger mb-3" })
+
+            <!-- Username -->
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Username, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Username, new
+                {
+                    @class = "form-control",
+                    placeholder = "Username",
+                    required = "required",
+                    autocomplete = "username"
+                })
+                @Html.ValidationMessageFor(m => m.Username, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Password, new { @class = "form-label" })
+                @Html.PasswordFor(m => m.Password, new
+                {
+                    @class = "form-control",
+                    placeholder = "Password",
+                    required = "required",
+                    autocomplete = "new-password"
+                })
+                @Html.ValidationMessageFor(m => m.Password, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3">
+                @Html.LabelFor(m => m.ConfirmPassword, new { @class = "form-label" })
+                @Html.PasswordFor(m => m.ConfirmPassword, new
+                {
+                    @class = "form-control",
+                    placeholder = "Confirm Password",
+                    required = "required",
+                    autocomplete = "new-password"
+                })
+                @Html.ValidationMessageFor(m => m.ConfirmPassword, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Full Name -->
+            <div class="mb-3">
+                @Html.LabelFor(m => m.UserFullName, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.UserFullName, new
+                {
+                    @class = "form-control",
+                    placeholder = "Full Name",
+                    required = "required"
+                })
+                @Html.ValidationMessageFor(m => m.UserFullName, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Email, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Email, new
+                {
+                    @class = "form-control",
+                    placeholder = "Email Address",
+                    required = "required",
+                    type = "email"
+                })
+                @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+                @Html.LabelFor(m => m.PhoneNo, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.PhoneNo, new
+                {
+                    @class = "form-control",
+                    placeholder = "10-digit Mobile Number",
+                    required = "required",
+                    maxlength = "10"
+                })
+                @Html.ValidationMessageFor(m => m.PhoneNo, "", new { @class = "text-danger" })
+            </div>
+
+            <!-- Department -->
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Department, new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Department, new
+                {
+                    @class = "form-control",
+                    placeholder = "Department",
+                    required = "required"
+                })
+                @Html.ValidationMessageFor(m => m.Department, "", new { @class = "text-danger" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Role, new { @class = "form-label" })
+                @Html.DropDownListFor(
+                    m => m.Role,
+                    new SelectList(new[]
+                    {
+                        "Employee",
+                        "Manager",
+                        "Developer"
+                    }),
+                    "-- Select Role --",
+                    new { @class = "form-control", required = "required" }
+                )
+                @Html.ValidationMessageFor(m => m.Role, "", new { @class = "text-danger" })
+            </div>
+
+
+            <button type="submit" class="btn btn-primary w-100 mt-2">
+                Register
+            </button>
+        }
+
+        <div class="text-center mt-3">
+            <span>Already have an account?</span>
+            <a href="@Url.Action("Login", "Account")"
+               class="fw-bold text-primary text-decoration-none">
+                Login
+            </a>
+        </div>
+    </div>
+</div>

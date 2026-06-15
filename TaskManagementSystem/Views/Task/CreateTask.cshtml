@@ -1,0 +1,138 @@
+﻿@model TaskManagementSystem.Models.TaskModel
+
+@{
+    ViewBag.Title = "Create Task";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    var projects = ViewBag.Projects as List<TaskManagementSystem.Models.ProjectModel>
+                   ?? new List<TaskManagementSystem.Models.ProjectModel>();
+}
+
+<h2 class="page-title">Create Task</h2>
+
+@using (Html.BeginForm("CreateTask", "Task", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal form-container">
+        <h4 class="section-title">Task Details</h4>
+        <hr />
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        <!-- PROJECT -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.ProjectID, "Project", new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.DropDownListFor(
+                    m => m.ProjectID,
+                    new SelectList(projects, "ProjectID", "ProjectName", Model?.ProjectID),
+                    "-- Select Project --",
+                    new { @class = "form-control", required = "required" }
+                )
+                @Html.ValidationMessageFor(m => m.ProjectID, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- TASK TITLE -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.TaskTitle, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.TaskTitle, new
+                {
+                    @class = "form-control",
+                    placeholder = "Enter task title"
+                })
+                @Html.ValidationMessageFor(m => m.TaskTitle, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.Description, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextAreaFor(m => m.Description, new
+                {
+                    @class = "form-control",
+                    rows = 4,
+                    placeholder = "Enter task description (optional)"
+                })
+            </div>
+        </div>
+
+        <!-- ESTIMATED START DATE (PLANNING) -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.EstimatedStartDate, "Estimated Start Date",
+                new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.EstimatedStartDate, "{0:yyyy-MM-dd}", new
+                {
+                    @class = "form-control",
+                    type = "date"
+                })
+            </div>
+        </div>
+
+        <!-- ESTIMATED END DATE (PLANNING) -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.EstimatedEndDate, "Estimated End Date",
+                new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.EstimatedEndDate, "{0:yyyy-MM-dd}", new
+                {
+                    @class = "form-control",
+                    type = "date"
+                })
+            </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <button type="submit" class="btn btn-success">Create Task</button>
+
+                @Html.ActionLink(
+                    "Cancel",
+                    "ManagerDashboard",
+                    "Account",
+                    null,
+                    new { @class = "btn btn-secondary" }
+                )
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    .page-title {
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .form-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    .section-title {
+        font-size: 18px;
+        font-weight: 500;
+        margin-bottom: 10px;
+    }
+
+    .form-group label {
+        font-weight: 600;
+    }
+
+    .btn-success {
+        padding: 6px 18px;
+    }
+
+    .btn-secondary {
+        margin-left: 10px;
+        padding: 6px 18px;
+    }
+</style>

@@ -1,0 +1,77 @@
+﻿@model TaskManagementSystem.Models.EmployeeDashboardViewModel
+
+@{
+    ViewBag.Title = "Employee Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    .page-title {
+        font-weight: 700;
+        color: #0d6efd;
+        margin-bottom: 25px;
+    }
+
+    .card-custom {
+        border-radius: 14px;
+        padding: 22px;
+        background: #ffffff;
+        border: none;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        margin-bottom: 25px;
+    }
+</style>
+
+<div class="container-fluid mt-4">
+
+    <h2 class="page-title">👨‍💼 Employee Dashboard</h2>
+    <!-- ================= PROJECTS ================= -->
+    <div class="card-custom">
+        <div class="d-flex justify-content-between mb-3">
+            <h4>📁 Projects</h4>
+           
+        </div>
+
+        <table class="table table-bordered table-hover">
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Dates</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var p in Model.Projects)
+                {
+                    <tr>
+                        <td>@p.ProjectID</td>
+                        <td>@p.ProjectName</td>
+                        <td>
+                            @(p.StartDate?.ToString("dd MMM yyyy") ?? "—")
+                            →
+                            @(p.EndDate?.ToString("dd MMM yyyy") ?? "—")
+                        </td>
+                       
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <!-- ================= MY TASKS ================= -->
+    <div class="card-custom">
+        <h4 class="fw-bold mb-3">📝 My Assigned Tasks</h4>
+
+        @if (Model.MyTasks != null && Model.MyTasks.Count > 0)
+        {
+            @Html.Action("MyTasks", "TaskAssignment")
+        }
+        else
+        {
+            <div class="alert alert-info">
+                You currently have no assigned tasks.
+            </div>
+        }
+    </div>
+
+</div>

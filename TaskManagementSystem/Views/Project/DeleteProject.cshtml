@@ -1,0 +1,94 @@
+﻿@model TaskManagementSystem.Models.ProjectModel
+
+@{
+    ViewBag.Title = "Delete Project";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="page-title">Delete Project</h2>
+
+<div class="form-container">
+
+    <div class="alert alert-danger">
+        <strong>Warning:</strong> This action cannot be undone.
+        Are you sure you want to permanently delete this project?
+    </div>
+
+    <dl class="dl-horizontal">
+        <dt>Project ID</dt>
+        <dd>@Model.ProjectID</dd>
+
+        <dt>Project Name</dt>
+        <dd>@Model.ProjectName</dd>
+
+        <dt>Description</dt>
+        <dd>@Model.Description</dd>
+
+        <dt>Start Date</dt>
+        <dd>@Model.StartDate?.ToString("dd MMM yyyy")</dd>
+
+        <dt>End Date</dt>
+        <dd>@Model.EndDate?.ToString("dd MMM yyyy")</dd>
+    </dl>
+
+    @using (Html.BeginForm("DeleteProject", "Project", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ProjectID)
+
+        <div class="form-actions">
+            <button type="submit" class="btn btn-danger">Delete Project</button>
+
+            @Html.ActionLink(
+                "Cancel",
+                "ManagerDashboard",
+                "Account",
+                null,
+                new { @class = "btn btn-secondary" }
+            )
+        </div>
+    }
+</div>
+
+<style>
+    .page-title {
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .form-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    .alert-danger {
+        background: #f8d7da;
+        border: 1px solid #f5c6cb;
+        color: #721c24;
+        padding: 12px;
+        border-radius: 4px;
+        margin-bottom: 20px;
+    }
+
+    .dl-horizontal dt {
+        font-weight: 600;
+    }
+
+    .form-actions {
+        margin-top: 20px;
+    }
+
+    .btn-danger {
+        padding: 6px 18px;
+    }
+
+    .btn-secondary {
+        margin-left: 10px;
+        padding: 6px 18px;
+    }
+</style>

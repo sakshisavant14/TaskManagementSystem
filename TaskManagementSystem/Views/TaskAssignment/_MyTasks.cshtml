@@ -1,0 +1,89 @@
+﻿@model List<TaskManagementSystem.Models.TaskAssignmentModel>
+
+<div class="container mt-4">
+
+    <div class="table-responsive">
+        <table class="table table-striped table-hover table-bordered">
+            <thead class="table-primary">
+                <tr>
+                    <th>ID</th>
+                    <th>Task</th>
+                    <th>Status</th>
+                    <th>Planned Start</th>
+                    <th>Planned End</th>
+                    <th>Time Spent (HH:MM)</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Count > 0)
+                {
+                    foreach (var t in Model)
+                    {
+                        var timeDisplay = "--";
+                        if (t.Status == "Submitted" || t.Status == "Approved")
+                        {
+                            var minutes = (int)t.TotalMinutes;
+                            timeDisplay = $"{minutes / 60:D2}:{minutes % 60:D2}";
+                        }
+
+                        <tr>
+                            <td>@t.TaskAssignmentID</td>
+                            <td>@t.TaskTitle</td>
+                            <td>
+                                <span class="badge bg-secondary">@t.Status</span>
+                            </td>
+                            <td>
+                                @(t.ManagerStartDate?.ToString("dd MMM yyyy HH:mm") ?? "—")
+                            </td>
+                            <td>
+                                @(t.ManagerEndDate?.ToString("dd MMM yyyy HH:mm") ?? "—")
+                            </td>
+                            <td>@timeDisplay</td>
+                            <td>
+                                @if (t.Status == "Pending")
+                                {
+                                    @Html.ActionLink(
+                                        "Start",
+                                        "StartTask",
+                                        "TaskAssignment",
+                                        new { id = t.TaskAssignmentID },
+                                        new { @class = "btn btn-success btn-sm" })
+                                }
+                                else if (t.Status == "InProgress")
+                                {
+                                    @Html.ActionLink(
+                                        "Submit",
+                                        "SubmitTask",
+                                        "TaskAssignment",
+                                        new { id = t.TaskAssignmentID },
+                                        new { @class = "btn btn-primary btn-sm" })
+                                }
+                                else if (t.Status == "Submitted")
+                                {
+                                    <span class="badge bg-warning">Under Review</span>
+                                }
+                                else if (t.Status == "Approved")
+                                {
+                                    <span class="badge bg-success">Completed</span>
+                                }
+                                else
+                                {
+                                    <span class="text-muted">—</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="7" class="text-center text-muted">
+                            No tasks assigned.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

@@ -1,0 +1,125 @@
+﻿@model TaskManagementSystem.Models.ProjectModel
+
+@{
+    ViewBag.Title = "Edit Project";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="page-title">Edit Project</h2>
+
+@using (Html.BeginForm("EditProject", "Project", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal form-container">
+        <h4 class="section-title">Project Details</h4>
+        <hr />
+
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+        @* Project ID – hidden, NOT editable *@
+        @Html.HiddenFor(m => m.ProjectID)
+
+        <!-- PROJECT NAME -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.ProjectName, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.ProjectName, new { @class = "form-control" })
+                @Html.ValidationMessageFor(m => m.ProjectName, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <!-- DESCRIPTION -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.Description, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextAreaFor(m => m.Description, new
+                {
+                    @class = "form-control",
+                    rows = 3
+                })
+            </div>
+        </div>
+
+        <!-- START DATE -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.StartDate, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.StartDate, "{0:yyyy-MM-dd}", new
+                {
+                    @class = "form-control",
+                    type = "date"
+                })
+            </div>
+        </div>
+
+        <!-- END DATE -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.EndDate, new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                @Html.TextBoxFor(m => m.EndDate, "{0:yyyy-MM-dd}", new
+                {
+                    @class = "form-control",
+                    type = "date"
+                })
+            </div>
+        </div>
+
+        <!-- ACTIONS -->
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+                @Html.ActionLink(
+                    "Cancel",
+                    "ManagerDashboard",
+                    "Account",
+                    null,
+                    new { @class = "btn btn-secondary" }
+                )
+            </div>
+        </div>
+    </div>
+}
+
+<style>
+    .page-title {
+        font-weight: 600;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .form-container {
+        max-width: 900px;
+        margin: 0 auto;
+        background: #fff;
+        padding: 20px;
+        border-radius: 6px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.08);
+    }
+
+    .section-title {
+        font-size: 20px;
+        font-weight: 500;
+        color: #444;
+    }
+
+    .form-group label {
+        font-weight: 600;
+    }
+
+    .btn-primary {
+        background-color: #007bff;
+        border-color: #007bff;
+        padding: 6px 16px;
+    }
+
+        .btn-primary:hover {
+            background-color: #0056b3;
+            border-color: #004a9c;
+        }
+
+    .btn-secondary {
+        margin-left: 10px;
+        padding: 6px 16px;
+    }
+</style>

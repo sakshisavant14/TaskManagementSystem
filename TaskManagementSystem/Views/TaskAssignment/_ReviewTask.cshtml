@@ -1,0 +1,101 @@
+﻿@model TaskManagementSystem.Models.TaskAssignmentModel
+
+@{
+    ViewBag.Title = "Review Task";
+}
+
+<div class="container mt-4">
+    <h2 class="page-title">✅ Review Task</h2>
+
+    <div class="card card-custom p-4">
+
+        <!-- TASK INFO -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Task ID</label>
+            <p class="mb-0">@Model.TaskID</p>
+        </div>
+
+        <!-- TIME SPENT -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Time Spent</label>
+            @{
+                var minutes = Model.TotalMinutes; // mapped from TotalMinutes in controller
+                var hours = minutes / 60;
+                var mins = minutes % 60;
+            }
+            <p class="mb-0">@($"{hours:D2}:{mins:D2}") (HH:MM)</p>
+        </div>
+
+        <!-- SUBMISSION FILE -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Submission File</label>
+            @if (!string.IsNullOrEmpty(Model.EmployeeSubmissionFilePath))
+            {
+                <p>
+                    <a href="@Url.Content(Model.EmployeeSubmissionFilePath)"
+                       target="_blank"
+                       class="link-primary">
+                        View Submitted File
+                    </a>
+                </p>
+            }
+            else
+            {
+                <p class="text-muted">No file submitted.</p>
+            }
+        </div>
+
+        <!-- STATUS -->
+        <div class="mb-3">
+            <label class="form-label fw-semibold">Current Status</label><br />
+            <span class="badge bg-warning text-dark">@Model.Status</span>
+        </div>
+
+        <!-- REVIEW FORM -->
+        @using (Html.BeginForm("ReviewTask", "TaskAssignment", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.Hidden("id", Model.TaskAssignmentID)
+
+            <div class="mb-3">
+                <label class="form-label fw-semibold">
+                    Manager Remark <span class="text-danger">*</span>
+                </label>
+                <textarea name="managerRemark"
+                          class="form-control"
+                          rows="3"
+                          required
+                          placeholder="Write approval or rejection reason"></textarea>
+            </div>
+
+            if (Model.Status == "Submitted")
+            {
+                <button type="submit"
+                        name="actionType"
+                        value="Approve"
+                        class="btn btn-success">
+                    Approve
+                </button>
+
+                <button type="submit"
+                        name="actionType"
+                        value="Reject"
+                        class="btn btn-danger ms-2">
+                    Reject
+                </button>
+            }
+            else
+            {
+                <span class="badge bg-success">Already Reviewed</span>
+            }
+
+            @Html.ActionLink(
+                "Cancel",
+                "ManagerDashboard",
+                "Account",
+                null,
+                new { @class = "btn btn-secondary ms-2" }
+            )
+        }
+    </div>
+</div>

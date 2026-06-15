@@ -1,0 +1,166 @@
+﻿@model TaskManagementSystem.Models.ProjectModel
+
+@{
+    ViewBag.Title = "Create Project";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="page-title">Create Project</h2>
+
+@using (Html.BeginForm("CreateProject", "Project", FormMethod.Post, new { @class = "project-form" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-container">
+        <h4 class="section-title">Project Details</h4>
+        <hr />
+
+        @Html.ValidationSummary(true, "", new { @class = "validation-summary" })
+
+       
+        <!-- Project Name -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.ProjectName, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.ProjectName, new
+            {
+                @class = "form-control",
+                placeholder = "Enter project name"
+            })
+            @Html.ValidationMessageFor(m => m.ProjectName, "", new { @class = "field-error" })
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.Description, new { @class = "form-label" })
+            @Html.TextAreaFor(m => m.Description, new
+            {
+                @class = "form-control",
+                rows = 3,
+                placeholder = "Project description (optional)"
+            })
+        </div>
+
+        <!-- Start Date -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.StartDate, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.StartDate, "{0:yyyy-MM-dd}", new
+            {
+                @class = "form-control",
+                type = "date"
+            })
+        </div>
+
+        <!-- End Date -->
+        <div class="form-group">
+            @Html.LabelFor(m => m.EndDate, new { @class = "form-label" })
+            @Html.TextBoxFor(m => m.EndDate, "{0:yyyy-MM-dd}", new
+            {
+                @class = "form-control",
+                type = "date"
+            })
+        </div>
+
+        <!-- Buttons -->
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">
+                Create Project
+            </button>
+
+            @Html.ActionLink(
+                "Back to Dashboard",
+                "ManagerDashboard",
+                "Account",
+                null,
+                new { @class = "btn-secondary" }
+            )
+        </div>
+    </div>
+}
+
+@section scripts {
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+    <script>
+        $(function () {
+            $("input[name='ProjectName']").focus();
+        });
+    </script>
+}
+
+<style>
+    .page-title {
+        text-align: center;
+        margin: 20px 0;
+        font-weight: 600;
+    }
+
+    .form-container {
+        max-width: 720px;
+        margin: auto;
+        padding: 25px 30px;
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+    }
+
+    .section-title {
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .form-group {
+        margin-bottom: 16px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        margin-bottom: 6px;
+        display: block;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 9px 12px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+    }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+            outline: none;
+        }
+
+    .validation-summary,
+    .field-error {
+        color: #dc3545;
+        font-size: 14px;
+    }
+
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 20px;
+    }
+
+    .btn-primary {
+        background: #007bff;
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 6px;
+        border: none;
+        cursor: pointer;
+    }
+
+        .btn-primary:hover {
+            background: #0056b3;
+        }
+
+    .btn-secondary {
+        background: #6c757d;
+        color: #fff;
+        padding: 10px 22px;
+        border-radius: 6px;
+        text-decoration: none;
+    }
+</style>
